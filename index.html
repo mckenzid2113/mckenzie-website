@@ -14,22 +14,33 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF}
 a{color:#A0522D}a:hover{color:#7A3E22}
 .banner{background-image:url(images/banner.jpg);background-size:cover;background-position:center}
+@media (max-width: 640px){
+.m-hdr{flex-direction:column !important;align-items:center !important;gap:6px !important;padding:24px 16px 8px !important;text-align:center}
+.m-logo{font-size:28px !important}
+.m-nav{justify-content:center !important;gap:0 22px !important;font-size:12px !important}
+.m-phone{flex-basis:100%;text-align:center;font-size:20px !important;padding:2px 0 6px !important}
+.m-hero{padding:12px 20px 40px !important;gap:16px !important}
+.m-hero h1{font-size:34px !important;line-height:1.2 !important}
+.m-hero p{font-size:16px !important}
+.m-strip{height:180px !important}
+.m-about{padding-top:72px !important;padding-bottom:72px !important}
+}
 </style>
 </head>
 <body>
 <div style="font-family: 'Open Sans', system-ui, sans-serif; color: #3A3A3A; background: #FFFFFF; line-height: 1.7">
 
-<header style="max-width: 1170px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#" style="text-decoration: none; color: #1E1E1E; font-family: Italiana, serif; font-size: 30px; line-height: 1.05; letter-spacing: 0.02em">MCKENZIE<br>CONSULTING</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
+<header class="m-hdr" style="max-width: 1170px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#" class="m-logo" style="text-decoration: none; color: #1E1E1E; font-family: Italiana, serif; font-size: 30px; line-height: 1.05; letter-spacing: 0.02em">MCKENZIE<br>CONSULTING</a>
+<nav aria-label="Main" class="m-nav" style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
 <a href="#about" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">About</a>
 <a href="#services" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Services</a>
 <a href="#contact" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Contact</a>
-<a href="tel:+17474768428" style="font-size: 22px; letter-spacing: 0; text-transform: none; color: #A0522D; text-decoration: none; padding: 8px 0">747.476.8428</a>
+<a href="tel:+17474768428" class="m-phone" style="font-size: 22px; letter-spacing: 0; text-transform: none; color: #A0522D; text-decoration: none; padding: 8px 0">747.476.8428</a>
 </nav>
 </header>
 
-<section style="max-width: 900px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+<section class="m-hero" style="max-width: 900px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
 <p style="margin: 0; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Welcome</p>
 <h1 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.15; color: #1E1E1E">FDA compliance guidance from a former FDA drug investigator.</h1>
 <p style="margin: 0; font-size: 17px; max-width: 640px">We help drug manufacturers build quality systems that hold up to inspection.</p>
@@ -37,10 +48,10 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 </section>
 
 <section style="max-width: 1170px; margin: 0 auto; padding: 0 24px">
-<div class="banner" style="height: 280px; background-position: 50% 60%"></div>
+<div class="banner m-strip" style="height: 280px; background-position: 50% 60%"></div>
 </section>
 
-<section id="about" style="max-width: 1170px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 56px">
+<section id="about" class="m-about" style="max-width: 1170px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 56px">
 <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; text-align: center; align-items: center">
 <img src="images/headshot.jpg" alt="Founder of McKenzie Consulting" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 8px">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">About us</p>
