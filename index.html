@@ -24,6 +24,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF}
 a{color:#A0522D}a:hover{color:#7A3E22}
 .banner{background-image:url(images/banner.jpg);background-size:cover;background-position:center}
+.m-hdr{flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:14px !important;text-align:center}
+.m-nav{justify-content:center !important}
 @media (max-width: 640px){
 .m-hdr{flex-direction:column !important;align-items:center !important;gap:6px !important;padding:24px 16px 8px !important;text-align:center}
 .m-logo{font-size:28px !important}
@@ -36,6 +38,14 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 .m-about{padding-top:72px !important;padding-bottom:72px !important}
 #mission,#mission *,#about,#about *,#services,#services *,#who,#who *,footer,footer *{text-align:center !important}
 footer>div{flex-direction:column !important;justify-content:center !important;align-items:center !important}
+}
+@media (min-width: 641px) and (max-width: 1100px){
+.m-tiles{grid-template-columns:repeat(3,1fr) !important;gap:20px !important}
+.m-products{grid-template-columns:repeat(2,1fr) !important}
+.m-who{grid-template-columns:repeat(3,1fr) !important}
+.m-svcpanel{flex-basis:100% !important;flex-direction:row !important;padding:0 !important;align-items:stretch !important}
+.m-svcpanel>.banner{height:auto !important;min-height:240px;flex:0 0 38%}
+.m-svcpanel>div:last-child{padding:32px 28px !important}
 }
 </style>
 </head>
@@ -76,7 +86,7 @@ footer>div{flex-direction:column !important;justify-content:center !important;al
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">We've been on the other side of the inspection.</h2>
 <p style="margin: 0; font-size: 17px">McKenzie Consulting was founded by Dogbeda F. Mackenzie, a former FDA drug investigator who performed 130 domestic and international inspectional operations of sterile, biotech and 503B manufacturers from 2020 to 2025. Before joining FDA, Dogbeda worked hands-on in aseptic manufacturing and quality control, so we know both what investigators look for and what it takes to fix what they find.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
+<div class="m-tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 16px; text-align: center">
 <div style="height: 180px; background: #FFFFFF; border: 1px solid #E6D3C8; display: flex; align-items: center; justify-content: center"><div style="width: 128px; height: 128px; border-radius: 50%; background: #F1E2D9; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 120 120" fill="none" stroke="#A0522D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 18h36l14 14v66a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z"></path><path d="M66 18v14h14"></path><path d="M36 40h22M36 50h30M36 60h16"></path><circle cx="68" cy="74" r="14"></circle><path d="M78 84l14 14"></path></svg></div></div>
 <p style="margin: 0; font-family: Italiana, serif; font-size: 24px; color: #1E1E1E">Former FDA Drug Investigator</p>
@@ -97,7 +107,7 @@ footer>div{flex-direction:column !important;justify-content:center !important;al
 
 <section id="services" style="border-top: 1px solid #E6D3C8">
 <div style="max-width: 1170px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 300px; align-self: flex-start; background: #F1E2D9; display: flex; flex-direction: column; gap: 16px; padding: 0 0 32px"><div class="banner" style="height: 200px; background-position: 30% 50%"></div><div style="padding: 0 28px; display: flex; flex-direction: column; gap: 16px">
+<div class="m-svcpanel" style="flex: 1 1 300px; align-self: flex-start; background: #F1E2D9; display: flex; flex-direction: column; gap: 16px; padding: 0 0 32px"><div class="banner" style="height: 200px; background-position: 30% 50%"></div><div style="padding: 0 28px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Services</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">Hands-on help at every stage of manufacturing.</h2>
 <p style="margin: 0; font-size: 16px">Our founder led complex domestic and international inspections as a senior FDA investigator and trained new investigators. That experience shapes everything we do.</p></div>
@@ -108,7 +118,7 @@ footer>div{flex-direction:column !important;justify-content:center !important;al
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Inspection readiness</p>
 <h3 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; color: #1E1E1E">We help you prepare for regulatory inspections across different product types.</h3>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="m-products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <div style="background: #F1E2D9; padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Human drugs</p><p style="margin: 0; font-size: 15px">Prescription, sterile and over-the-counter drugs, plus 503B outsourcing facilities. Built around 21 CFR 210 and 211.</p></div>
 <div style="background: #F1E2D9; padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Biologics and biotech products</p><p style="margin: 0; font-size: 15px">Plasma-derived products, vaccines and other biologics, from manufacturing to pre-license readiness.</p></div>
 <div style="background: #F1E2D9; padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Cosmetics</p><p style="margin: 0; font-size: 15px">Skin care, hair care and makeup. Facility registration, product listing and good manufacturing practices under MoCRA.</p></div>
@@ -126,7 +136,7 @@ footer>div{flex-direction:column !important;justify-content:center !important;al
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Who we help</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">We also support contract sites, new facilities and partner firms.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div class="m-who" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Contract manufacturers and labs</p><p style="margin: 0; font-size: 15px">CMOs, CDMOs and testing labs that need to satisfy regulators and pass their clients' audits.</p></div>
 <div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Startups and new facilities</p><p style="margin: 0; font-size: 15px">New sites getting ready for a pre-approval or first regulatory inspection.</p></div>
 <div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Consulting firms</p><p style="margin: 0; font-size: 15px">Partner firms that need an experienced former investigator for subcontract audits, mock inspections and remediation.</p></div>
