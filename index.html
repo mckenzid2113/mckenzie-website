@@ -34,6 +34,8 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 .m-hero p{font-size:16px !important}
 .m-strip{height:180px !important}
 .m-about{padding-top:72px !important;padding-bottom:72px !important}
+#book{padding:48px 12px !important}
+.m-bookpanel{padding:36px 16px !important}
 }
 </style>
 </head>
@@ -45,7 +47,7 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <nav aria-label="Main" class="m-nav" style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
 <a href="#about" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">About</a>
 <a href="#services" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Services</a>
-<a href="#contact" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Contact</a>
+<a href="#book" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Contact</a>
 <a href="tel:+17474768428" class="m-phone" style="font-size: 22px; letter-spacing: 0; text-transform: none; color: #A0522D; text-decoration: none; padding: 8px 0">747.476.8428</a>
 </nav>
 </header>
@@ -132,37 +134,81 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 </div>
 </section>
 
-<section id="book" style="border-top: 1px solid #E6D3C8">
-<div style="max-width: 900px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<section id="book" class="banner" style="padding: 96px 24px">
+<div class="m-bookpanel" style="max-width: 900px; margin: 0 auto; background: rgba(246, 236, 230, 0.95); padding: 56px 48px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Book a consultation</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">Pick a time to talk.</h2>
-<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a time that suits you, and you'll get an email with the video call link right away.</p>
+<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a day and time, add your details, then confirm. You'll get an email with the video call link right away.</p>
 </div>
-<div class="calendly-inline-widget" data-url="https://calendly.com/dogbeda-mckenzieconsulting/30min?hide_gdpr_banner=1&amp;primary_color=a0522d&amp;text_color=3a3a3a&amp;background_color=f8f3ee" style="min-width: 320px; height: 760px; border: 1px solid #E6D3C8"></div>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<p style="margin: 0; font-size: 14px; text-align: center; color: #5A4A42">Calendar not loading? <a href="https://calendly.com/dogbeda-mckenzieconsulting/30min" target="_blank" rel="noopener">Book here instead</a>.</p>
+<form id="bk-form" style="display: flex; flex-direction: column; gap: 20px">
+<div class="bk-cal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; background: #FFFFFF; padding: 24px">
+<div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px">
+<button type="button" id="bk-prev" aria-label="Previous month" style="font: inherit; background: none; border: 1px solid #C9B5A9; width: 40px; height: 40px; cursor: pointer; color: #A0522D">&#8249;</button>
+<p id="bk-month" style="margin: 0; font-family: Italiana, serif; font-size: 24px; color: #1E1E1E"></p>
+<button type="button" id="bk-next" aria-label="Next month" style="font: inherit; background: none; border: 1px solid #C9B5A9; width: 40px; height: 40px; cursor: pointer; color: #A0522D">&#8250;</button>
 </div>
-</section>
-
-<section id="contact" class="banner" style="padding: 96px 24px">
-<div style="max-width: 680px; margin: 0 auto; background: rgba(246, 236, 230, 0.93); padding: 56px 48px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8B4526">Contact</p>
-<h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.25; color: #1E1E1E">Let's talk about your compliance goals.</h2>
+<div id="bk-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 14px"></div>
 </div>
-<form action="https://formsubmit.co/dogbeda@mckenzieconsulting.net" method="POST" style="display: flex; flex-direction: column; gap: 16px">
-<input type="hidden" name="_subject" value="New website message">
-<input type="hidden" name="_template" value="table">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Name</label><input id="c-name" name="name" required type="text" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-email" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Email</label><input id="c-email" name="email" required type="email" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF"></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p id="bk-picked" style="margin: 0; font-size: 15px; color: #2E2420">Choose a day to see open times (Pacific).</p>
+<div id="bk-slots" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px"></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Message</label><textarea id="c-msg" name="message" required rows="4" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; resize: vertical; background: #FFFFFF"></textarea></div>
-<button type="submit" style="align-self: center; font: inherit; background: #A0522D; color: #FFFFFF; border: none; padding: 14px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; min-height: 48px">Send</button>
+<input type="hidden" name="preferred_date" id="bk-date-h" required>
+<input type="hidden" name="preferred_time" id="bk-time-h" required>
+</div>
+<script>
+(function(){
+var slots=["9:00 AM","10:00 AM","11:00 AM","1:00 PM","2:00 PM","3:00 PM","4:00 PM"];
+var today=new Date();today.setHours(0,0,0,0);
+var view=new Date(today.getFullYear(),today.getMonth(),1),picked=null;
+(function(){var t=new Date(today),ok=false;while(t.getMonth()===today.getMonth()){t.setDate(t.getDate()+1);if(t.getMonth()!==today.getMonth())break;if(t.getDay()>0&&t.getDay()<6){ok=true;break}}if(!ok)view=new Date(today.getFullYear(),today.getMonth()+1,1)})();
+var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var days=document.getElementById("bk-days"),mon=document.getElementById("bk-month"),sl=document.getElementById("bk-slots"),pk=document.getElementById("bk-picked");
+function cell(t,s){var d=document.createElement("div");d.textContent=t;d.style.cssText="padding:8px 0;color:#8A7A72;font-size:12px;letter-spacing:.08em;"+(s||"");return d}
+function render(){days.innerHTML="";mon.textContent=M[view.getMonth()]+" "+view.getFullYear();
+["S","M","T","W","T","F","S"].forEach(function(x){days.appendChild(cell(x))});
+var first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+for(var i=0;i<first;i++)days.appendChild(cell(""));
+for(var d=1;d<=n;d++){var dt=new Date(view.getFullYear(),view.getMonth(),d),wk=dt.getDay(),ok=dt>today&&wk>0&&wk<6;
+var b=document.createElement("button");b.type="button";b.textContent=d;b.disabled=!ok;
+var sel=picked&&dt.getTime()===picked.getTime();
+b.style.cssText="font:inherit;font-size:14px;min-height:40px;border:none;cursor:"+(ok?"pointer":"default")+";background:"+(sel?"#A0522D":ok?"#FFFFFF":"transparent")+";color:"+(sel?"#FFFFFF":ok?"#1E1E1E":"#C9B5A9");
+if(ok)b.onclick=(function(x){return function(){picked=x;document.getElementById("bk-date-h").value=x.toDateString();document.getElementById("bk-time-h").value="";render();showSlots()}})(dt);
+days.appendChild(b)}}
+function showSlots(){sl.innerHTML="";pk.textContent=picked.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" (Pacific)";
+slots.forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.style.cssText="font:inherit;font-size:14px;min-height:44px;border:1px solid #C9B5A9;background:#FFFFFF;color:#1E1E1E;cursor:pointer";
+b.onclick=function(){[].forEach.call(sl.children,function(c){c.style.background="#FFFFFF";c.style.color="#1E1E1E"});b.style.background="#A0522D";b.style.color="#FFFFFF";document.getElementById("bk-time-h").value=s};sl.appendChild(b)})}
+document.getElementById("bk-prev").onclick=function(){var p=new Date(view.getFullYear(),view.getMonth()-1,1);if(p>=new Date(today.getFullYear(),today.getMonth(),1)){view=p;render()}};
+document.getElementById("bk-next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+render();
+var f=document.getElementById("bk-days").closest("form");
+f.addEventListener("submit",function(e){e.preventDefault();
+if(!picked||!document.getElementById("bk-time-h").value){pk.textContent="Please choose a day and a time first.";pk.style.color="#A0522D";pk.scrollIntoView({block:"center"});return}
+var p2=function(n){return(n<10?"0":"")+n},ds=picked.getFullYear()+"-"+p2(picked.getMonth()+1)+"-"+p2(picked.getDate());
+var url="https://calendly.com/dogbeda-mckenzieconsulting/30min?hide_gdpr_banner=1&primary_color=a0522d&text_color=3a3a3a&background_color=f8f3ee&month="+ds.slice(0,7)+"&date="+ds;
+var pre={name:document.getElementById("bk-name").value,email:document.getElementById("bk-email").value,customAnswers:{a1:document.getElementById("bk-company").value,a2:document.getElementById("bk-topic").value,a3:("Requested "+document.getElementById("bk-time-h").value+" Pacific. "+document.getElementById("bk-msg").value).trim()}};
+if(window.Calendly){Calendly.initPopupWidget({url:url,prefill:pre})}else{var q="&name="+encodeURIComponent(pre.name)+"&email="+encodeURIComponent(pre.email)+"&a1="+encodeURIComponent(pre.customAnswers.a1)+"&a2="+encodeURIComponent(pre.customAnswers.a2);window.open(url+q,"_blank","noopener")}
+});
+})();
+</script>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-name" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Name</label><input id="bk-name" name="name" type="text" required autocomplete="name" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-email" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Email</label><input id="bk-email" name="email" type="email" required autocomplete="email" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-company" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Company</label><input id="bk-company" name="company" type="text" autocomplete="organization" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-topic" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Topic</label><select id="bk-topic" name="topic" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"><option>Inspection readiness</option><option>Form 483 or Warning Letter response</option><option>Quality systems and SOPs</option><option>Training</option><option>Something else</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-msg" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Message (optional)</label><textarea id="bk-msg" name="message" rows="4" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; resize: vertical; background: #FFFFFF"></textarea></div>
+<button type="submit" style="align-self: center; font: inherit; background: #A0522D; color: #FFFFFF; border: none; padding: 14px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; min-height: 48px">Confirm this time</button>
+<p style="margin: 0; font-size: 15px; text-align: center">Prefer to talk first? Call <a href="tel:+17474768428" style="color: #A0522D; text-decoration: none">747.476.8428</a>.</p>
 </form>
 </div>
 </section>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+
 
 <footer>
 <div style="max-width: 1170px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; font-size: 14px">
