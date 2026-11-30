@@ -46,9 +46,16 @@ async function slots(req, env, url) {
   const next = new Date(Date.UTC(+m[1], +m[2], 1, 8));
   const start = new Date(Math.max(first.getTime(), Date.now() + 5 * 60 * 1000));
   if (next <= start) return json(req, { slots: [] });
-  const q = "?event_type=" + encodeURIComponent(et.uri) + "&start_time=" + start.toISOString() + "&end_time=" + next.toISOString();
-  const r = await calendly(env, "/event_type_available_times" + q);
-  return json(req, { slots: r.collection.filter((s) => s.status === "available").map((s) => s.start_time) });
+  // Calendly limits each request to a short window, so ask one week at a time.
+  const windows = [];
+  for (let a = start.getTime(); a < next.getTime(); a += 7 * 864e5) {
+    windows.push([new Date(a), new Date(Math.min(a + 7 * 864e5 - 1000, next.getTime()))]);
+  }
+  const parts = await Promise.all(windows.map(([a, b]) =>
+    calendly(env, "/event_type_available_times?event_type=" + encodeURIComponent(et.uri) + "&start_time=" + a.toISOString() + "&end_time=" + b.toISOString())));
+  const slots = [];
+  parts.forEach((r) => r.collection.forEach((s) => { if (s.status === "available") slots.push(s.start_time); }));
+  return json(req, { slots });
 }
 
 async function book(req, env) {

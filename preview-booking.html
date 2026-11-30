@@ -174,7 +174,7 @@ function monthKey(v){return v.y+"-"+pad(v.m+1)}
 function load(v,cb){var k=monthKey(v);if(loaded[k]){cb();return}
 if(!API){var n=new Date(v.y,v.m+1,0).getDate();for(var d=1;d<=n;d++){var key=k+"-"+pad(d),wd=new Date(v.y,v.m,d).getDay();if(key>todayKey&&wd>0&&wd<6)byDay[key]=demo.map(function(t){return key+"T"+t})}loaded[k]=1;cb();return}
 pk.textContent="Loading open times...";
-fetch(API+"/slots?month="+k).then(function(r){return r.json()}).then(function(j){(j.slots||[]).forEach(function(iso){var key=pacificKey(new Date(iso));(byDay[key]=byDay[key]||[]).push(iso)});loaded[k]=1;pk.textContent=pickedKey?pk.textContent:"Choose a day to see open times (Pacific).";cb()}).catch(function(){pk.textContent="Open times couldn't load. Please call 747.476.8428.";cb()})}
+fetch(API+"/slots?month="+k).then(function(r){return r.json()}).then(function(j){if(j.error){pk.textContent="Open times couldn't load ("+j.error+"). Please call 747.476.8428.";pk.style.color="#A0522D";cb();return}(j.slots||[]).forEach(function(iso){var key=pacificKey(new Date(iso));(byDay[key]=byDay[key]||[]).push(iso)});loaded[k]=1;pk.textContent=pickedKey?pk.textContent:"Choose a day to see open times (Pacific).";cb()}).catch(function(){pk.textContent="Open times couldn't load. Please call 747.476.8428.";cb()})}
 function label(iso){if(!API){var h=+iso.slice(11,13);return(h%12||12)+":00 "+(h<12?"AM":"PM")}return new Date(iso).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"})}
 function cell(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="padding:8px 0;color:#8A7A72;font-size:12px;letter-spacing:.08em";return d}
 function render(){days.innerHTML="";mon.textContent=M[view.m]+" "+view.y;
