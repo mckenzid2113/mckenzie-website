@@ -1,0 +1,11 @@
+{
+  "name": "mckenzie-calendar",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "CALENDLY_TOKEN": { "description": "Your Calendly personal access token (scopes: users:read, event_types:read, scheduled_events:write)." }
+    }
+  }
+}
