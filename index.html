@@ -137,63 +137,11 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <div style="display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Book a consultation</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">Pick a time to talk.</h2>
-<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a time that suits you, and you'll get an email confirming it with the video call link.</p>
+<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a time that suits you, and you'll get an email with the video call link right away.</p>
 </div>
-<form action="https://formsubmit.co/dogbeda@mckenzieconsulting.net" method="POST" style="display: flex; flex-direction: column; gap: 20px">
-<input type="hidden" name="_subject" value="New consultation request">
-<input type="hidden" name="_template" value="table">
-<div class="bk-cal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; background: #F8F3EE; padding: 24px">
-<div>
-<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px">
-<button type="button" id="bk-prev" aria-label="Previous month" style="font: inherit; background: none; border: 1px solid #C9B5A9; width: 40px; height: 40px; cursor: pointer; color: #A0522D">&#8249;</button>
-<p id="bk-month" style="margin: 0; font-family: Italiana, serif; font-size: 24px; color: #1E1E1E"></p>
-<button type="button" id="bk-next" aria-label="Next month" style="font: inherit; background: none; border: 1px solid #C9B5A9; width: 40px; height: 40px; cursor: pointer; color: #A0522D">&#8250;</button>
-</div>
-<div id="bk-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 14px"></div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p id="bk-picked" style="margin: 0; font-size: 15px; color: #2E2420">Choose a day to see open times (Pacific).</p>
-<div id="bk-slots" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px"></div>
-</div>
-<input type="hidden" name="preferred_date" id="bk-date-h" required>
-<input type="hidden" name="preferred_time" id="bk-time-h" required>
-</div>
-<script>
-(function(){
-var slots=["9:00 AM","10:00 AM","11:00 AM","1:00 PM","2:00 PM","3:00 PM","4:00 PM"];
-var today=new Date();today.setHours(0,0,0,0);
-var view=new Date(today.getFullYear(),today.getMonth(),1),picked=null;
-var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
-var days=document.getElementById("bk-days"),mon=document.getElementById("bk-month"),sl=document.getElementById("bk-slots"),pk=document.getElementById("bk-picked");
-function cell(t,s){var d=document.createElement("div");d.textContent=t;d.style.cssText="padding:8px 0;color:#8A7A72;font-size:12px;letter-spacing:.08em;"+(s||"");return d}
-function render(){days.innerHTML="";mon.textContent=M[view.getMonth()]+" "+view.getFullYear();
-["S","M","T","W","T","F","S"].forEach(function(x){days.appendChild(cell(x))});
-var first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-for(var i=0;i<first;i++)days.appendChild(cell(""));
-for(var d=1;d<=n;d++){var dt=new Date(view.getFullYear(),view.getMonth(),d),wk=dt.getDay(),ok=dt>today&&wk>0&&wk<6;
-var b=document.createElement("button");b.type="button";b.textContent=d;b.disabled=!ok;
-var sel=picked&&dt.getTime()===picked.getTime();
-b.style.cssText="font:inherit;font-size:14px;min-height:40px;border:none;cursor:"+(ok?"pointer":"default")+";background:"+(sel?"#A0522D":ok?"#FFFFFF":"transparent")+";color:"+(sel?"#FFFFFF":ok?"#1E1E1E":"#C9B5A9");
-if(ok)b.onclick=(function(x){return function(){picked=x;document.getElementById("bk-date-h").value=x.toDateString();document.getElementById("bk-time-h").value="";render();showSlots()}})(dt);
-days.appendChild(b)}}
-function showSlots(){sl.innerHTML="";pk.textContent=picked.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" (Pacific)";
-slots.forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.style.cssText="font:inherit;font-size:14px;min-height:44px;border:1px solid #C9B5A9;background:#FFFFFF;color:#1E1E1E;cursor:pointer";
-b.onclick=function(){[].forEach.call(sl.children,function(c){c.style.background="#FFFFFF";c.style.color="#1E1E1E"});b.style.background="#A0522D";b.style.color="#FFFFFF";document.getElementById("bk-time-h").value=s};sl.appendChild(b)})}
-document.getElementById("bk-prev").onclick=function(){var p=new Date(view.getFullYear(),view.getMonth()-1,1);if(p>=new Date(today.getFullYear(),today.getMonth(),1)){view=p;render()}};
-document.getElementById("bk-next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
-render();
-var f=document.getElementById("bk-days").closest("form");
-f.addEventListener("submit",function(e){if(!document.getElementById("bk-date-h").value||!document.getElementById("bk-time-h").value){e.preventDefault();pk.textContent="Please choose a day and a time first.";pk.style.color="#A0522D";pk.scrollIntoView({block:"center"})}});
-})();
-</script>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-name" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Name</label><input id="bk-name" name="name" type="text" required autocomplete="name" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-email" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Email</label><input id="bk-email" name="email" type="email" required autocomplete="email" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-company" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Company</label><input id="bk-company" name="company" type="text" autocomplete="organization" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="bk-topic" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2E2420">Topic</label><select id="bk-topic" name="topic" style="font: inherit; padding: 12px; border: 1px solid #C9B5A9; min-height: 48px; box-sizing: border-box; background: #FFFFFF; width: 100%"><option>Inspection readiness</option><option>Form 483 or Warning Letter response</option><option>Quality systems and SOPs</option><option>Training</option><option>Something else</option></select></div>
-</div>
-<button type="submit" style="align-self: center; font: inherit; background: #A0522D; color: #FFFFFF; border: none; padding: 14px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; min-height: 48px">Request this time</button>
-</form>
+<div class="calendly-inline-widget" data-url="https://calendly.com/dogbeda-mckenzieconsulting/30min?hide_gdpr_banner=1&amp;primary_color=a0522d&amp;text_color=3a3a3a&amp;background_color=f8f3ee" style="min-width: 320px; height: 760px; border: 1px solid #E6D3C8"></div>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<p style="margin: 0; font-size: 14px; text-align: center; color: #5A4A42">Calendar not loading? <a href="https://calendly.com/dogbeda-mckenzieconsulting/30min" target="_blank" rel="noopener">Book here instead</a>.</p>
 </div>
 </section>
 
