@@ -66,15 +66,24 @@ async function book(req, env) {
   const qs = (et.custom_questions || []).filter((q) => q.enabled !== false).sort((a, c) => a.position - c.position);
   const qa = [];
   qs.forEach((q, i) => { if (i < 3 && answers[i]) qa.push({ question: q.name, answer: answers[i], position: q.position }); });
-  const loc = (et.locations || []).find((l) => l.kind === "microsoft_teams_conference") || (et.locations || []).find((l) => /conference$/.test(l.kind));
+  const locs = et.locations || [];
+  const loc = locs.find((l) => l.kind === "microsoft_teams_conference") || locs.find((l) => /conference$/.test(l.kind));
   const body = {
     event_type: et.uri,
     start_time: b.start_time,
     invitee: { name: String(b.name).slice(0, 200), email: String(b.email).slice(0, 200), timezone: b.timezone || "America/Los_Angeles" },
     questions_and_answers: qa,
   };
-  if (loc) body.location = { kind: loc.kind };
-  const r = await calendly(env, "/invitees", { method: "POST", body: JSON.stringify(body) });
+  // Always ask for a Microsoft Teams meeting. If the event isn't set up for Teams, book without it.
+  body.location = { kind: loc ? loc.kind : "microsoft_teams_conference" };
+  let r;
+  try {
+    r = await calendly(env, "/invitees", { method: "POST", body: JSON.stringify(body) });
+  } catch (e) {
+    if (!/location/i.test(e.message)) throw e;
+    delete body.location;
+    r = await calendly(env, "/invitees", { method: "POST", body: JSON.stringify(body) });
+  }
   return json(req, { ok: true, cancel_url: r.resource && r.resource.cancel_url, reschedule_url: r.resource && r.resource.reschedule_url });
 }
 
