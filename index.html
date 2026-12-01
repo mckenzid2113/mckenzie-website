@@ -139,7 +139,7 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <div style="display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Book a consultation</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">Pick a time to talk.</h2>
-<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a day and time, add your details, then confirm. You'll get an email with the video call link right away.</p>
+<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a day and time, add your details, then confirm. You'll get an email with the Google Meet link right away.</p>
 </div>
 <form id="bk-form" style="display: flex; flex-direction: column; gap: 20px">
 <div class="bk-cal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; background: #FFFFFF; padding: 24px">
@@ -160,37 +160,49 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 </div>
 <script>
 (function(){
-var slots=["9:00 AM","10:00 AM","11:00 AM","1:00 PM","2:00 PM","3:00 PM","4:00 PM"];
-var today=new Date();today.setHours(0,0,0,0);
-var view=new Date(today.getFullYear(),today.getMonth(),1),picked=null;
-(function(){var t=new Date(today),ok=false;while(t.getMonth()===today.getMonth()){t.setDate(t.getDate()+1);if(t.getMonth()!==today.getMonth())break;if(t.getDay()>0&&t.getDay()<6){ok=true;break}}if(!ok)view=new Date(today.getFullYear(),today.getMonth()+1,1)})();
+var API="https://mckenzie-calendar.dogbeda.workers.dev";/* booking helper address goes here, e.g. https://mckenzie-booking.NAME.workers.dev */
+var TZ="America/Los_Angeles",demo=["09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
 var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
-var days=document.getElementById("bk-days"),mon=document.getElementById("bk-month"),sl=document.getElementById("bk-slots"),pk=document.getElementById("bk-picked");
-function cell(t,s){var d=document.createElement("div");d.textContent=t;d.style.cssText="padding:8px 0;color:#8A7A72;font-size:12px;letter-spacing:.08em;"+(s||"");return d}
-function render(){days.innerHTML="";mon.textContent=M[view.getMonth()]+" "+view.getFullYear();
+var $=function(i){return document.getElementById(i)};
+var days=$("bk-days"),mon=$("bk-month"),sl=$("bk-slots"),pk=$("bk-picked");
+function pad(n){return(n<10?"0":"")+n}
+function pacificKey(d){var p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);return p}
+var todayKey=pacificKey(new Date()),ty=+todayKey.slice(0,4),tm=+todayKey.slice(5,7)-1;
+var view={y:ty,m:tm},byDay={},loaded={},pickedKey=null,pickedISO=null;
+function monthKey(v){return v.y+"-"+pad(v.m+1)}
+function load(v,cb){var k=monthKey(v);if(loaded[k]){cb();return}
+if(!API){var n=new Date(v.y,v.m+1,0).getDate();for(var d=1;d<=n;d++){var key=k+"-"+pad(d),wd=new Date(v.y,v.m,d).getDay();if(key>todayKey&&wd>0&&wd<6)byDay[key]=demo.map(function(t){return key+"T"+t})}loaded[k]=1;cb();return}
+pk.textContent="Loading open times...";
+fetch(API+"/slots?month="+k).then(function(r){return r.json()}).then(function(j){if(j.error){pk.textContent="Open times couldn't load ("+j.error+"). Please call 747.476.8428.";pk.style.color="#A0522D";cb();return}(j.slots||[]).forEach(function(iso){var key=pacificKey(new Date(iso));(byDay[key]=byDay[key]||[]).push(iso)});loaded[k]=1;pk.textContent=pickedKey?pk.textContent:"Choose a day to see open times (Pacific).";cb()}).catch(function(){pk.textContent="Open times couldn't load. Please call 747.476.8428.";cb()})}
+function label(iso){if(!API){var h=+iso.slice(11,13);return(h%12||12)+":00 "+(h<12?"AM":"PM")}return new Date(iso).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"})}
+function cell(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="padding:8px 0;color:#8A7A72;font-size:12px;letter-spacing:.08em";return d}
+function render(){days.innerHTML="";mon.textContent=M[view.m]+" "+view.y;
 ["S","M","T","W","T","F","S"].forEach(function(x){days.appendChild(cell(x))});
-var first=view.getDay(),n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+var first=new Date(view.y,view.m,1).getDay(),n=new Date(view.y,view.m+1,0).getDate();
 for(var i=0;i<first;i++)days.appendChild(cell(""));
-for(var d=1;d<=n;d++){var dt=new Date(view.getFullYear(),view.getMonth(),d),wk=dt.getDay(),ok=dt>today&&wk>0&&wk<6;
+for(var d=1;d<=n;d++){var key=monthKey(view)+"-"+pad(d),ok=!!(byDay[key]&&byDay[key].length),sel=key===pickedKey;
 var b=document.createElement("button");b.type="button";b.textContent=d;b.disabled=!ok;
-var sel=picked&&dt.getTime()===picked.getTime();
 b.style.cssText="font:inherit;font-size:14px;min-height:40px;border:none;cursor:"+(ok?"pointer":"default")+";background:"+(sel?"#A0522D":ok?"#FFFFFF":"transparent")+";color:"+(sel?"#FFFFFF":ok?"#1E1E1E":"#C9B5A9");
-if(ok)b.onclick=(function(x){return function(){picked=x;document.getElementById("bk-date-h").value=x.toDateString();document.getElementById("bk-time-h").value="";render();showSlots()}})(dt);
+if(ok)b.onclick=(function(k){return function(){pickedKey=k;pickedISO=null;render();showSlots()}})(key);
 days.appendChild(b)}}
-function showSlots(){sl.innerHTML="";pk.textContent=picked.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" (Pacific)";
-slots.forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.style.cssText="font:inherit;font-size:14px;min-height:44px;border:1px solid #C9B5A9;background:#FFFFFF;color:#1E1E1E;cursor:pointer";
-b.onclick=function(){[].forEach.call(sl.children,function(c){c.style.background="#FFFFFF";c.style.color="#1E1E1E"});b.style.background="#A0522D";b.style.color="#FFFFFF";document.getElementById("bk-time-h").value=s};sl.appendChild(b)})}
-document.getElementById("bk-prev").onclick=function(){var p=new Date(view.getFullYear(),view.getMonth()-1,1);if(p>=new Date(today.getFullYear(),today.getMonth(),1)){view=p;render()}};
-document.getElementById("bk-next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
-render();
-var f=document.getElementById("bk-days").closest("form");
+function showSlots(){sl.innerHTML="";var p=pickedKey.split("-");pk.style.color="";
+pk.textContent=new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})+" (Pacific)";
+byDay[pickedKey].forEach(function(iso){var b=document.createElement("button");b.type="button";b.textContent=label(iso);b.style.cssText="font:inherit;font-size:14px;min-height:44px;border:1px solid #C9B5A9;background:#FFFFFF;color:#1E1E1E;cursor:pointer";
+b.onclick=function(){[].forEach.call(sl.children,function(c){c.style.background="#FFFFFF";c.style.color="#1E1E1E"});b.style.background="#A0522D";b.style.color="#FFFFFF";pickedISO=iso};sl.appendChild(b)})}
+function go(v){view=v;load(v,function(){render();
+if(v.y===ty&&v.m===tm&&!Object.keys(byDay).some(function(k){return k.indexOf(monthKey(v))===0})&&!go.moved){go.moved=1;go({y:v.m===11?v.y+1:v.y,m:(v.m+1)%12})}})}
+$("bk-prev").onclick=function(){if(view.y>ty||view.m>tm)go({y:view.m===0?view.y-1:view.y,m:(view.m+11)%12})};
+$("bk-next").onclick=function(){go({y:view.m===11?view.y+1:view.y,m:(view.m+1)%12})};
+go(view);
+var f=days.closest("form"),btn;
 f.addEventListener("submit",function(e){e.preventDefault();
-if(!picked||!document.getElementById("bk-time-h").value){pk.textContent="Please choose a day and a time first.";pk.style.color="#A0522D";pk.scrollIntoView({block:"center"});return}
-var p2=function(n){return(n<10?"0":"")+n},ds=picked.getFullYear()+"-"+p2(picked.getMonth()+1)+"-"+p2(picked.getDate());
-var url="https://calendly.com/dogbeda-mckenzieconsulting/30min?hide_gdpr_banner=1&primary_color=a0522d&text_color=3a3a3a&background_color=f8f3ee&month="+ds.slice(0,7)+"&date="+ds;
-var pre={name:document.getElementById("bk-name").value,email:document.getElementById("bk-email").value,customAnswers:{a1:document.getElementById("bk-company").value,a2:document.getElementById("bk-topic").value,a3:("Requested "+document.getElementById("bk-time-h").value+" Pacific. "+document.getElementById("bk-msg").value).trim()}};
-if(window.Calendly){Calendly.initPopupWidget({url:url,prefill:pre})}else{var q="&name="+encodeURIComponent(pre.name)+"&email="+encodeURIComponent(pre.email)+"&a1="+encodeURIComponent(pre.customAnswers.a1)+"&a2="+encodeURIComponent(pre.customAnswers.a2);window.open(url+q,"_blank","noopener")}
-});
+if(!pickedISO){pk.textContent="Please choose a day and a time first.";pk.style.color="#A0522D";pk.scrollIntoView({block:"center"});return}
+var data={start_time:pickedISO,name:$("bk-name").value,email:$("bk-email").value,company:$("bk-company").value,topic:$("bk-topic").value,message:$("bk-msg").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone};
+function done(){f.innerHTML='<div style="background:#FFFFFF;padding:40px 24px;text-align:center;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:Italiana,serif;font-size:30px;color:#1E1E1E">You\'re booked.</p><p style="margin:0;font-size:15px;color:#2E2420">'+pk.textContent.replace(" (Pacific)","")+' at '+label(pickedISO)+' Pacific. Check your email for the Google Meet link.</p></div><p style="margin:0;font-size:15px;text-align:center">Prefer to talk first? Call <a href="tel:+17474768428" style="color:#A0522D;text-decoration:none">747.476.8428</a>.</p>';f.scrollIntoView({block:"center"})}
+if(!API){done();return}
+btn=f.querySelector('button[type="submit"]');
+btn.disabled=true;btn.textContent="Booking...";
+fetch(API+"/book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"error");done()})}).catch(function(){btn.disabled=false;btn.textContent="Confirm this time";pk.textContent="That time couldn't be booked. Please pick another time or call 747.476.8428.";pk.style.color="#A0522D";loaded={};byDay={};go(view);pk.scrollIntoView({block:"center"})})});
 })();
 </script>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
@@ -205,8 +217,6 @@ if(window.Calendly){Calendly.initPopupWidget({url:url,prefill:pre})}else{var q="
 </form>
 </div>
 </section>
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
 
 
