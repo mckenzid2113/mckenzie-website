@@ -5,7 +5,7 @@
 
 const ALLOWED = ["https://mckenzieconsulting.net", "https://www.mckenzieconsulting.net"];
 const SLUG = "30min"; // end of the Calendly event link
-let eventTypeCache = null;
+let eventTypeCache = null; // refreshed every 5 minutes so Calendly setting changes show up
 
 function cors(req) {
   const o = req.headers.get("Origin") || "";
@@ -29,12 +29,12 @@ async function calendly(env, path, init = {}) {
   return j;
 }
 async function eventType(env) {
-  if (eventTypeCache) return eventTypeCache;
+  if (eventTypeCache && Date.now() - eventTypeCache.at < 5 * 60 * 1000) return eventTypeCache.et;
   const me = await calendly(env, "/users/me");
   const list = await calendly(env, "/event_types?active=true&count=100&user=" + encodeURIComponent(me.resource.uri));
   const et = list.collection.find((e) => (e.scheduling_url || "").endsWith("/" + SLUG)) || list.collection[0];
   if (!et) throw new Error("No active Calendly event found");
-  eventTypeCache = et;
+  eventTypeCache = { et, at: Date.now() };
   return et;
 }
 
@@ -66,22 +66,23 @@ async function book(req, env) {
   const qs = (et.custom_questions || []).filter((q) => q.enabled !== false).sort((a, c) => a.position - c.position);
   const qa = [];
   qs.forEach((q, i) => { if (i < 3 && answers[i]) qa.push({ question: q.name, answer: answers[i], position: q.position }); });
+  // Use the video location set on the Calendly event (Google Meet, Zoom, Teams...).
   const locs = et.locations || [];
-  const loc = locs.find((l) => l.kind === "microsoft_teams_conference") || locs.find((l) => /conference$/.test(l.kind));
+  const loc = locs.find((l) => /conference$/.test(l.kind));
   const body = {
     event_type: et.uri,
     start_time: b.start_time,
     invitee: { name: String(b.name).slice(0, 200), email: String(b.email).slice(0, 200), timezone: b.timezone || "America/Los_Angeles" },
     questions_and_answers: qa,
   };
-  // Always ask for a Microsoft Teams meeting. If the event isn't set up for Teams, book without it.
-  body.location = { kind: loc ? loc.kind : "microsoft_teams_conference" };
+  if (loc) body.location = { kind: loc.kind };
   let r;
   try {
     r = await calendly(env, "/invitees", { method: "POST", body: JSON.stringify(body) });
   } catch (e) {
-    if (!/location/i.test(e.message)) throw e;
-    delete body.location;
+    // If Calendly wants a location we didn't send, fall back to Google Meet.
+    if (body.location || !/location/i.test(e.message)) throw e;
+    body.location = { kind: "google_conference" };
     r = await calendly(env, "/invitees", { method: "POST", body: JSON.stringify(body) });
   }
   return json(req, { ok: true, cancel_url: r.resource && r.resource.cancel_url, reschedule_url: r.resource && r.resource.reschedule_url });

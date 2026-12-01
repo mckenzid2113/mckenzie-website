@@ -140,7 +140,7 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <div style="display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Book a consultation</p>
 <h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">Pick a time to talk.</h2>
-<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a day and time, add your details, then confirm. You'll get an email with the Microsoft Teams link right away.</p>
+<p style="margin: 0; font-size: 14px; color: #5A4A42">Consultations are one-hour video calls. Pick a day and time, add your details, then confirm. You'll get an email with the Google Meet link right away.</p>
 </div>
 <form id="bk-form" style="display: flex; flex-direction: column; gap: 20px">
 <div class="bk-cal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; background: #FFFFFF; padding: 24px">
@@ -199,7 +199,7 @@ var f=days.closest("form"),btn;
 f.addEventListener("submit",function(e){e.preventDefault();
 if(!pickedISO){pk.textContent="Please choose a day and a time first.";pk.style.color="#A0522D";pk.scrollIntoView({block:"center"});return}
 var data={start_time:pickedISO,name:$("bk-name").value,email:$("bk-email").value,company:$("bk-company").value,topic:$("bk-topic").value,message:$("bk-msg").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone};
-function done(){f.innerHTML='<div style="background:#FFFFFF;padding:40px 24px;text-align:center;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:Italiana,serif;font-size:30px;color:#1E1E1E">You\'re booked.</p><p style="margin:0;font-size:15px;color:#2E2420">'+pk.textContent.replace(" (Pacific)","")+' at '+label(pickedISO)+' Pacific. Check your email for the Microsoft Teams link.</p></div><p style="margin:0;font-size:15px;text-align:center">Prefer to talk first? Call <a href="tel:+17474768428" style="color:#A0522D;text-decoration:none">747.476.8428</a>.</p>';f.scrollIntoView({block:"center"})}
+function done(){f.innerHTML='<div style="background:#FFFFFF;padding:40px 24px;text-align:center;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:Italiana,serif;font-size:30px;color:#1E1E1E">You\'re booked.</p><p style="margin:0;font-size:15px;color:#2E2420">'+pk.textContent.replace(" (Pacific)","")+' at '+label(pickedISO)+' Pacific. Check your email for the Google Meet link.</p></div><p style="margin:0;font-size:15px;text-align:center">Prefer to talk first? Call <a href="tel:+17474768428" style="color:#A0522D;text-decoration:none">747.476.8428</a>.</p>';f.scrollIntoView({block:"center"})}
 if(!API){done();return}
 btn=f.querySelector('button[type="submit"]');
 btn.disabled=true;btn.textContent="Booking...";
