@@ -37,6 +37,18 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 #book{padding:48px 12px !important}
 .m-bookpanel{padding:36px 16px !important}
 }
+.m-dd{position:relative}
+.m-dd>summary{list-style:none;cursor:pointer;padding:12px 0;color:#3A3A3A}
+.m-dd>summary::-webkit-details-marker{display:none}
+.m-dd-panel{display:none;position:absolute;right:-12px;top:100%;z-index:20;width:min(380px,92vw);background:#FFFFFF;border:1px solid #E6D3C8;box-shadow:0 12px 28px rgba(46,36,32,.10);padding:8px 0;text-transform:none;letter-spacing:0;text-align:left}
+.m-dd[open] .m-dd-panel{display:block}
+@media (hover:hover){.m-dd:hover .m-dd-panel{display:block}}
+.m-dd-panel a{display:block;padding:10px 20px;text-decoration:none;color:#1E1E1E;line-height:1.35}
+.m-dd-panel a:hover{background:#F8F3EE}
+.m-dd-panel small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A0522D}
+.m-dd-panel span{font-family:Italiana,serif;font-size:18px}
+.m-dd-panel .m-dd-all{border-top:1px solid #E6D3C8;margin-top:6px;padding-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#A0522D}
+@media (max-width: 640px){.m-dd-panel{position:fixed;left:4vw;right:4vw;top:auto;width:auto;max-height:78vh;overflow:auto;padding:4px 0}.m-dd-panel a{padding:7px 16px}.m-dd-panel span{font-size:16px}.m-dd-panel .m-dd-all{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -47,7 +59,19 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <nav aria-label="Main" class="m-nav" style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
 <a href="#about" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">About</a>
 <a href="#services" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Services</a>
-<a href="#news" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">News</a>
+<details class="m-dd"><summary style="color: #3A3A3A">News &#9662;</summary>
+<div class="m-dd-panel">
+<a href="https://www.fda.gov/media/197329/download" target="_blank" rel="noopener"><small>Dec 15, 2026</small><span>New draft guidance on drug stability</span></a>
+<a href="https://www.fda.gov/about-fda/fdas-public-health-pillars-fy26-action" target="_blank" rel="noopener"><small>Dec 14, 2026</small><span>Unannounced foreign inspections jump</span></a>
+<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fda-introduces-new-approach-drug-quality-sampling-and-testing" target="_blank" rel="noopener"><small>Nov 18, 2026</small><span>A new approach to drug quality testing</span></a>
+<a href="https://www.nsf.org/life-science-regulatory-news/pics-recommendation-pi-058-1-interpretation-most-important-changes-annex-1-manufacture-sterile-products" target="_blank" rel="noopener"><small>Oct 28, 2026</small><span>Annex 1 sterile guidance clarified</span></a>
+<a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters" target="_blank" rel="noopener"><small>2026</small><span>Sterility lapses drive compounding enforcement</span></a>
+<a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener"><small>2026</small><span>Compounded GLP-1 drugs under scrutiny</span></a>
+<a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-rule-modernize-drug-manufacturing-registration" target="_blank" rel="noopener"><small>Jul 10, 2026</small><span>Drug establishment registration to be modernized</span></a>
+<a href="https://www.fda.gov/media/193382/download" target="_blank" rel="noopener"><small>Jun 29, 2026</small><span>Revised pre-approval inspection program</span></a>
+<a href="https://www.fda.gov/news-events/press-announcements/fda-launches-precheck-pilot-program-strengthen-domestic-pharmaceutical-manufacturing" target="_blank" rel="noopener"><small>Feb 1, 2026</small><span>PreCheck pilot for new U.S. drug plants</span></a>
+<a class="m-dd-all" href="news.html">See all news &rarr;</a>
+</div></details>
 <a href="#book" style="color: #3A3A3A; text-decoration: none; padding: 12px 0">Contact</a>
 <a href="tel:+17474768428" class="m-phone" style="font-size: 22px; letter-spacing: 0; text-transform: none; color: #A0522D; text-decoration: none; padding: 8px 0">747.476.8428</a>
 </nav>
@@ -132,27 +156,6 @@ a{color:#A0522D}a:hover{color:#7A3E22}
 <div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Startups and new facilities</p><p style="margin: 0; font-size: 15px">New sites getting ready for a pre-approval or first regulatory inspection.</p></div>
 <div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-family: Italiana, serif; font-size: 24px; line-height: 1.3; color: #1E1E1E">Consulting firms</p><p style="margin: 0; font-size: 15px">Partner firms that need an experienced former investigator for subcontract audits, mock inspections and remediation.</p></div>
 </div>
-</div>
-</section>
-
-<section id="news" style="border-top: 1px solid #E6D3C8">
-<div style="max-width: 1170px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
-<p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #A0522D">Industry news</p>
-<h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(30px, 3vw, 40px); line-height: 1.25; color: #1E1E1E">The biggest regulatory news of 2026.</h2>
-</div>
-<ul style="list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #E6D3C8">
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-1" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Dec 15, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">New draft guidance on drug stability</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-2" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Dec 14, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Unannounced foreign inspections jump</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-3" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Nov 18, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">A new approach to drug quality testing</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-4" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Oct 28, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Annex 1 sterile guidance clarified</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-5" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Sterility lapses drive compounding enforcement</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-6" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Compounded GLP-1 drugs under scrutiny</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-7" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Jul 10, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Drug establishment registration to be modernized</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-8" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Jun 29, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">Revised pre-approval inspection program</span></a></li>
-<li style="border-top: 1px solid #E6D3C8"><a href="news.html#story-9" style="display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 16px 0; text-decoration: none; color: #1E1E1E"><span style="flex: 0 0 120px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">Feb 1, 2026</span><span style="flex: 1 1 320px; font-family: Italiana, serif; font-size: 22px; line-height: 1.35">PreCheck pilot for new U.S. drug plants</span></a></li>
-</ul>
-<a href="news.html" style="align-self: flex-start; background: #A0522D; color: #FFFFFF; text-decoration: none; padding: 14px 26px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">See all news</a>
 </div>
 </section>
 
@@ -253,5 +256,8 @@ fetch(API+"/book",{method:"POST",headers:{"Content-Type":"application/json"},bod
 </footer>
 
 </div>
+<script>
+document.addEventListener("click",function(e){document.querySelectorAll(".m-dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});
+</script>
 </body>
 </html>
