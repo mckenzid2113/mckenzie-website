@@ -26,7 +26,7 @@ KEYWORDS = re.compile(
     re.I,
 )
 SKIP = re.compile(r"advisory committee|roster|meeting materials|data files|what's new|webinar|workshop|- \d\d/\d\d/\d{4}", re.I)
-MAX_ITEMS = 9      # most cards shown
+MAX_ITEMS = 6      # most cards shown
 MIN_ITEMS = 3      # always show at least this many, even early in a quiet month
 DAYS = 31          # "this month's news": items from the last 31 days
 INDEX = Path(__file__).resolve().parent.parent / "index.html"
@@ -74,7 +74,7 @@ def render(news):
             'padding: 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #3A3A3A">'
             '<p style="margin: 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A0522D">{d}</p>'
             '<p style="margin: 0; font-family: Italiana, serif; font-size: 21px; line-height: 1.35; color: #1E1E1E">{t}</p>'
-            '<p style="margin: 0; font-size: 13px; color: #7A6A60">Source: FDA &rarr;</p></a>'.format(
+            '<p style="margin: 0; font-size: 13px; color: #7A6A60">Read more &rarr;</p></a>'.format(
                 l=html.escape(link), d=date.strftime("%b %-d, %Y"), t=html.escape(title)
             )
         )
