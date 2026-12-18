@@ -29,7 +29,20 @@ SKIP = re.compile(r"advisory committee|roster|meeting materials|data files|what'
 MAX_ITEMS = 6      # most cards shown
 MIN_ITEMS = 3      # always show at least this many, even early in a quiet month
 DAYS = 31          # "this month's news": items from the last 31 days
-INDEX = Path(__file__).resolve().parent.parent / "news.html"
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "news.html"
+HIGHLIGHTS = ROOT / "news-highlights.json"   # the News dropdown list (hand-picked + new items added here)
+DD_PAGES = [ROOT / "index.html", ROOT / "news.html"]
+DD_START, DD_END = "<!-- DD:START -->", "<!-- DD:END -->"
+DD_MAX = 9
+DD_SINCE = "2026-12-19"   # only news released after the hand-picked list was made gets added
+# New items go into the dropdown only if they are drug / sterile / compliance news (not product approvals).
+DD_TOPICS = re.compile(
+    r"drug|sterile|aseptic|compound|outsourcing|guidance|warning letter|recall|contamina|manufactur|"
+    r"quality|inspect|cgmp|gmp|glp-1|shortage|import|biolog|biosimilar|injectable",
+    re.I,
+)
+DD_SKIP = re.compile(r"\bapprov", re.I)
 START, END = "<!-- NEWS:START -->", "<!-- NEWS:END -->"
 
 
@@ -39,7 +52,7 @@ def fetch(url):
         return r.read()
 
 
-def items():
+def all_items():
     seen, out = set(), []
     for url, keep_all in FEEDS:
         try:
@@ -61,6 +74,10 @@ def items():
             seen.add(link)
             out.append((date, title, link))
     out.sort(key=lambda x: x[0], reverse=True)
+    return out
+
+
+def items(out):
     cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
     recent = [x for x in out if x[0] >= cutoff]
     return (recent if len(recent) >= MIN_ITEMS else out[:MIN_ITEMS])[:MAX_ITEMS]
@@ -81,8 +98,37 @@ def render(news):
     return "\n".join(cards)
 
 
+def update_dropdown(feed):
+    """Add new drug/sterile news to the top of the News dropdown and rewrite it on every page."""
+    import json
+    picks = json.loads(HIGHLIGHTS.read_text(encoding="utf-8"))
+    known = {p["link"] for p in picks}
+    for date, title, link in feed:
+        day = date.strftime("%Y-%m-%d")
+        if day < DD_SINCE or link in known or DD_SKIP.search(title) or not DD_TOPICS.search(title):
+            continue
+        picks.append({"title": title, "label": date.strftime("%b %-d, %Y"), "sort": day, "link": link})
+        known.add(link)
+    picks.sort(key=lambda p: p["sort"], reverse=True)
+    HIGHLIGHTS.write_text(json.dumps(picks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    links = "\n".join(
+        '<a href="{l}" target="_blank" rel="noopener"><small>{d}</small><span>{t}</span></a>'.format(
+            l=html.escape(p["link"]), d=html.escape(p["label"]), t=html.escape(p["title"])
+        )
+        for p in picks[:DD_MAX]
+    )
+    pattern = re.compile(re.escape(DD_START) + r".*?" + re.escape(DD_END), re.S)
+    for page_path in DD_PAGES:
+        page = page_path.read_text(encoding="utf-8")
+        if pattern.search(page):
+            page_path.write_text(pattern.sub(lambda _: f"{DD_START}\n{links}\n{DD_END}", page), encoding="utf-8")
+
+
 def main():
-    news = items()
+    feed = all_items()
+    if feed:
+        update_dropdown(feed)
+    news = items(feed)
     if len(news) < MIN_ITEMS:
         print("Too few news items fetched; leaving the page unchanged.", file=sys.stderr)
         return 0
