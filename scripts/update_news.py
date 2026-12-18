@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the Industry news section of index.html from official FDA RSS feeds.
+"""Refresh the Industry news page (news.html) from official FDA RSS feeds.
 
 Run several times a day by .github/workflows/update-news.yml. Rewrites only the block between
 <!-- NEWS:START --> and <!-- NEWS:END -->. Uses the Python standard library only.
@@ -29,7 +29,7 @@ SKIP = re.compile(r"advisory committee|roster|meeting materials|data files|what'
 MAX_ITEMS = 6      # most cards shown
 MIN_ITEMS = 3      # always show at least this many, even early in a quiet month
 DAYS = 31          # "this month's news": items from the last 31 days
-INDEX = Path(__file__).resolve().parent.parent / "index.html"
+INDEX = Path(__file__).resolve().parent.parent / "news.html"
 START, END = "<!-- NEWS:START -->", "<!-- NEWS:END -->"
 
 
@@ -89,7 +89,7 @@ def main():
     page = INDEX.read_text(encoding="utf-8")
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
     if not pattern.search(page):
-        print("News markers not found in index.html", file=sys.stderr)
+        print("News markers not found in news.html", file=sys.stderr)
         return 1
     page = pattern.sub(lambda _: f"{START}\n{render(news)}\n{END}", page)
     INDEX.write_text(page, encoding="utf-8")
